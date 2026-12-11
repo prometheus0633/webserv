@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Upload Panel • Galaxy Webserv</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="galaxy-shell">
+  <header class="site-header container">
+    <a class="brand" href="/index.html">
+      <span class="brand-mark">✦</span>
+      <span>
+        <strong>Galaxy Webserv</strong>
+        <small>simple upload and download</small>
+      </span>
+    </a>
+    <nav class="site-nav">
+      <a href="/index.html">Home</a>
+      <a href="/auth.html">Authentication</a>
+      <a href="/media.html" aria-current="page">Upload Panel</a>
+      <a href="/services.html">Services</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="panel-grid panel-grid-tight">
+      <article class="player-shell">
+        <p class="eyebrow">upload route</p>
+        <h1>Upload any file to the server.</h1>
+        <p>Choose any local file and send it to the server. If the file is previewable, a local preview appears before upload.</p>
+
+        <form id="uploadForm" class="upload-stack" action="/upload" method="POST" enctype="multipart/form-data">
+          <label class="file-dropzone" id="mediaDropzone" for="mediaInput">
+            <strong>Drop a file here</strong>
+            <span>or click to choose a file</span>
+            <input id="mediaInput" type="file" name="media" />
+          </label>
+
+          <div class="button-row-inline">
+            <button class="button" type="submit">Upload file</button>
+            <a class="button button-ghost" href="/uploads/" target="_blank" rel="noreferrer">Open uploads folder</a>
+          </div>
+        </form>
+
+        <p id="mediaMeta" class="meta-line"></p>
+        <p id="uploadStatus" class="status-line"></p>
+
+        <div class="media-preview">
+          <div id="mediaPreview" class="preview-frame">
+            <div class="preview-placeholder">File preview appears here when available.</div>
+          </div>
+        </div>
+
+        <section class="download-panel" id="downloadPanel">
+          <h2>Download from server</h2>
+          <p>Enter any server file name from the uploads directory and download it directly.</p>
+          <form id="downloadForm" class="button-row-inline" action="/upload" method="GET">
+            <input id="downloadFileName" type="text" placeholder="example.mp4" aria-label="Server file name" />
+            <button class="button button-ghost" type="submit">Download file</button>
+          </form>
+          <p id="downloadStatus" class="status-line"></p>
+        </section>
+      </article>
+    </section>
+  </main>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

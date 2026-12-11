@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auth • Galaxy Webserv</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="galaxy-shell auth-page">
+  <header class="site-header container">
+    <a class="brand" href="/auth.html">
+      <span class="brand-mark">✦</span>
+      <span>
+        <strong>Galaxy Webserv</strong>
+        <small>cookie behavior test</small>
+      </span>
+    </a>
+    <nav class="site-nav">
+      <a href="/auth.html" aria-current="page">Auth</a>
+    </nav>
+  </header>
+
+  <main class="container auth-layout">
+    <section class="auth-user-card" aria-live="polite">
+      <span class="auth-user-label">Current user</span>
+      <strong id="authUserName">Guest explorer</strong>
+      <small id="authUserRole">No tab session saved yet</small>
+      <small id="authUserSession">Cookie state not set yet.</small>
+    </section>
+
+    <section class="panel-grid auth-grid">
+      <article class="form-shell auth-login-panel">
+        <p class="eyebrow">authentication required</p>
+        <h1>Sign in to test cookie behavior.</h1>
+        <p>Use this page to create and clear cookies, and to simulate a tab-based session.</p>
+
+        <form id="authForm" class="form-grid">
+          <div class="field">
+            <label for="username">Username</label>
+            <input id="username" name="username" type="text" placeholder="astronaut01" autocomplete="username" required />
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" placeholder="Enter any demo password" autocomplete="current-password" required />
+          </div>
+          <div class="field">
+            <label for="role">Role</label>
+            <select id="role" name="role">
+              <option value="pilot">Pilot</option>
+              <option value="captain">Captain</option>
+              <option value="observer">Observer</option>
+            </select>
+          </div>
+          <p class="meta-line">The signed-in name is kept only in this tab session and disappears when the tab is closed.</p>
+          <div class="button-row-inline">
+            <button class="button" type="submit">Sign in</button>
+            <button class="button button-ghost" id="continueSession" type="button" hidden>Continue</button>
+            <button class="button button-ghost" id="clearCookie" type="button">Sign out</button>
+            <button class="button button-danger" id="deleteCookies" type="button">Delete cookies</button>
+          </div>
+        </form>
+
+        <p id="authStatus" class="status-line"></p>
+        <div id="cookieBox" class="cookie-box"></div>
+        <p class="meta-line">Delete cookies removes every JavaScript-visible cookie for this site and locks the features again.</p>
+      </article>
+
+      <aside class="summary-shell auth-locked-panel">
+        <p class="eyebrow">cookies and session</p>
+        <h2>How this demo works</h2>
+        <ul class="auth-feature-list">
+          <li><strong>Sign in</strong><span>Creates demo cookies and stores a tab-scoped session value.</span></li>
+          <li><strong>Sign out</strong><span>Clears the auth cookies created by this page.</span></li>
+          <li><strong>Delete cookies</strong><span>Removes every visible cookie for this site from this browser tab.</span></li>
+        </ul>
+      </aside>
+    </section>
+  </main>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

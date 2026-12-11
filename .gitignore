@@ -1,0 +1,4 @@
+www/uploads/*
+!www/uploads/.gitkeep
+*.o
+webserv

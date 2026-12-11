@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab • Galaxy Webserv</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="galaxy-shell">
+  <header class="site-header container">
+    <a class="brand" href="/index.html">
+      <span class="brand-mark">✦</span>
+      <span>
+        <strong>Galaxy Webserv</strong>
+        <small>cgi and method laboratory</small>
+      </span>
+    </a>
+    <nav class="site-nav">
+      <a href="/index.html">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/auth.html">Auth</a>
+      <a href="/media.html">Media</a>
+      <a href="/lab.html" aria-current="page">Lab</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="panel-grid">
+      <article class="form-shell">
+        <p class="eyebrow">cgi get</p>
+        <h2>Probe GET handling.</h2>
+        <form id="getForm" class="form-grid">
+          <div class="field">
+            <label for="get-name">Name</label>
+            <input id="get-name" name="name" type="text" value="Diablo" />
+          </div>
+          <div class="field">
+            <label for="get-topic">Topic</label>
+            <input id="get-topic" name="topic" type="text" value="webserv" />
+          </div>
+          <button class="button" type="submit">Run GET CGI</button>
+        </form>
+        <pre id="getOutput" class="request-output">Waiting for GET request.</pre>
+      </article>
+
+      <article class="form-shell">
+        <p class="eyebrow">cgi post</p>
+        <h2>Probe POST handling.</h2>
+        <form id="postForm" class="form-grid">
+          <div class="field">
+            <label for="post-user">Username</label>
+            <input id="post-user" name="username" type="text" value="Diablo" />
+          </div>
+          <div class="field">
+            <label for="post-message">Message</label>
+            <textarea id="post-message" name="message">Hello from the galaxy frontend.</textarea>
+          </div>
+          <button class="button" type="submit">Run POST CGI</button>
+        </form>
+        <pre id="postOutput" class="request-output">Waiting for POST request.</pre>
+      </article>
+
+      <article class="form-shell">
+        <p class="eyebrow">cgi delete</p>
+        <h2>Probe DELETE handling.</h2>
+        <div class="field">
+          <label for="deleteResource">Resource name</label>
+          <input id="deleteResource" type="text" value="testfile.txt" />
+        </div>
+        <button id="deleteButton" class="button" type="button">Run DELETE CGI</button>
+        <pre id="deleteOutput" class="request-output">Waiting for DELETE request.</pre>
+      </article>
+    </section>
+
+    <section class="panel-grid panel-grid-tight">
+      <article class="feature-card feature-card-wide">
+        <p class="card-kicker">route probes</p>
+        <div class="route-list">
+          <a href="/directory">Directory listing</a>
+          <a href="/old-site">Redirect test</a>
+          <a href="/post_body">POST-only route</a>
+          <a href="/errors/400.html">400 page</a>
+          <a href="/errors/403.html">403 page</a>
+          <a href="/errors/404.html">404 page</a>
+          <a href="/errors/405.html">405 page</a>
+          <a href="/errors/500.html">500 page</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel-grid">
+      <article class="form-shell">
+        <p class="eyebrow">cgi utilities</p>
+        <h2>Headers, cookies, redirects</h2>
+        <p>These scripts use real CGI headers (Status, Location, Set-Cookie). Output is shown below.</p>
+
+        <div class="button-row-inline">
+          <button class="button" id="runEnvDump" type="button">Run env_dump.py</button>
+          <button class="button button-ghost" id="runHeadersEcho" type="button">Run headers_echo.py</button>
+          <button class="button button-ghost" id="runCookieEcho" type="button">Run cookie_echo.py</button>
+        </div>
+
+        <form id="cookieSetForm" class="form-grid">
+          <div class="field">
+            <label for="cookie-name">Cookie name</label>
+            <input id="cookie-name" name="name" type="text" value="galaxy_demo" />
+          </div>
+          <div class="field">
+            <label for="cookie-value">Cookie value</label>
+            <input id="cookie-value" name="value" type="text" value="hello" />
+          </div>
+          <div class="field">
+            <label for="cookie-max-age">Max-Age (seconds, optional)</label>
+            <input id="cookie-max-age" name="max_age" type="text" placeholder="3600" />
+          </div>
+          <button class="button" type="submit">Set cookie via CGI</button>
+        </form>
+
+        <form id="redirectForm" class="form-grid">
+          <div class="field">
+            <label for="redirect-to">Location</label>
+            <input id="redirect-to" name="to" type="text" value="/index.html" />
+          </div>
+          <div class="field">
+            <label for="redirect-code">Status (301/302/307)</label>
+            <input id="redirect-code" name="code" type="text" value="302" />
+          </div>
+          <button class="button" type="submit">Trigger CGI redirect</button>
+        </form>
+
+        <form id="statusForm" class="form-grid">
+          <div class="field">
+            <label for="status-code">Status code</label>
+            <input id="status-code" name="code" type="text" value="418" />
+          </div>
+          <div class="field">
+            <label for="status-message">Message</label>
+            <input id="status-message" name="message" type="text" value="CGI status test" />
+          </div>
+          <button class="button" type="submit">Return status from CGI</button>
+        </form>
+
+        <form id="delayForm" class="form-grid">
+          <div class="field">
+            <label for="delay-seconds">Delay seconds (0-15)</label>
+            <input id="delay-seconds" name="seconds" type="text" value="1.5" />
+          </div>
+          <button class="button" type="submit">Run delayed CGI</button>
+        </form>
+
+        <pre id="utilOutput" class="request-output">Waiting for CGI utility requests.</pre>
+      </article>
+
+      <article class="form-shell">
+        <p class="eyebrow">multipart tester</p>
+        <h2>Inspect multipart/form-data</h2>
+        <p>Uploads a file directly to a CGI script and prints parsed fields + first bytes.</p>
+
+        <form id="uploadInspectForm" class="form-grid">
+          <div class="field">
+            <label for="inspect-file">Choose file</label>
+            <input id="inspect-file" name="upload" type="file" />
+          </div>
+          <button class="button" type="submit">POST to upload_inspect.py</button>
+        </form>
+
+        <pre id="uploadInspectOutput" class="request-output">Waiting for multipart test.</pre>
+      </article>
+    </section>
+  </main>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

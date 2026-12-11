@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services • Galaxy Webserv</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="galaxy-shell">
+  <header class="site-header container">
+    <a class="brand" href="/index.html">
+      <span class="brand-mark">✦</span>
+      <span>
+        <strong>Galaxy Webserv</strong>
+        <small>server information</small>
+      </span>
+    </a>
+    <nav class="site-nav">
+      <a href="/index.html">Home</a>
+      <a href="/auth.html">Authentication</a>
+      <a href="/media.html">Upload Panel</a>
+      <a href="/services.html" aria-current="page">Services</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="panel-grid panel-grid-tight">
+      <article class="feature-card feature-card-wide">
+        <p class="card-kicker">server overview</p>
+        <h1>What this server provides</h1>
+        <ul class="auth-feature-list">
+          <li><strong>Static pages</strong><span>Serves files from <code>/www</code> including this frontend.</span></li>
+          <li><strong>Cookie testing</strong><span>Authentication page lets you write, inspect, and clear browser cookies.</span></li>
+          <li><strong>File upload</strong><span>Accepts multipart uploads through the <code>/upload</code> endpoint.</span></li>
+          <li><strong>File download</strong><span>Download uploaded files by name from the upload panel.</span></li>
+          <li><strong>CGI support</strong><span>Executes scripts from <code>/www/cgi-bin</code> for dynamic responses.</span></li>
+          <li><strong>Custom errors</strong><span>Uses dedicated HTML pages for many HTTP status codes.</span></li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
